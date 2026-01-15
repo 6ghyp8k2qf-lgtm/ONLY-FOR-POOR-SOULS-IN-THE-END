@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>YazanWashiro Elytra Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body{
+background:radial-gradient(#2b0040,#000);
+color:white;
+font-family:'Press Start 2P';
+text-align:center;
+margin:0;
+overflow:hidden;
+}
+
+h1{color:#b366ff;}
+
+p{font-size:12px;line-height:2;padding:10px;}
+
+button{
+padding:12px 20px;
+margin:10px;
+font-family:'Press Start 2P';
+border:3px solid white;
+background:black;
+color:#00ffcc;
+cursor:pointer;
+}
+
+#elytra{
+display:none;
+position:absolute;
+width:120px;
+animation:fly 3s infinite linear;
+}
+
+@keyframes fly{
+0%{left:-150px; top:200px;}
+100%{left:110%; top:80px;}
+}
+
+#enderman{
+position:absolute;
+right:20px;
+bottom:20px;
+font-size:60px;
+animation:moveEnderman 2s infinite alternate;
+}
+
+@keyframes moveEnderman{
+0%{transform:translateX(0);}
+100%{transform:translateX(-40px);}
+}
+
+#jumpscare{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+color:lime;
+font-size:40px;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+</style>
+</head>
+
+<body>
+
+<h1>YazanWashiro Elytra Quest</h1>
+
+<p>
+YazanWashiro crossed the End after defeating the dragon.  
+Tired, hungry, but determined, he searched End Cities.  
+His black wavy hair moved in the void wind, his small mustache showed exhaustion.  
+His white thoub floated as he whispered: I must find the Elytra.
+</p>
+
+<button onclick="getElytra()">Press to get elytra</button>
+<button onclick="creeper()">Creeper Mode</button>
+
+<div id="result"></div>
+
+<img id="elytra" src="https://i.imgur.com/6V0xQnK.png">
+
+<div id="enderman">🧍‍♂️</div>
+
+<div id="jumpscare">💥 BOOM! CREEPER 💥</div>
+
+<script>
+function getElytra(){
+document.getElementById("elytra").style.display="block";
+document.getElementById("result").innerText="YOU FOUND THE ELYTRA!!!";
+}
+
+function creeper(){
+let j=document.getElementById("jumpscare");
+j.style.display="flex";
+setTimeout(()=>{j.style.display="none"},1500);
+}
+</script>
+
+</body>
+</html>
